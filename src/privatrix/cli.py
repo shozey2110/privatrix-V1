@@ -12,9 +12,15 @@ app = typer.Typer(
 
 
 @app.callback()
-def main():
+def main(ctx: typer.Context, version: bool = False):
     """Welcome message for the application."""
-    typer.echo(f"Welcome to Privatrix V1! [v{__version__}]")
+    if version:
+        typer.echo(f"Version: {__version__}")
+        ctx.exit()
+
+    # Only print welcome message if no subcommand is invoked
+    if ctx.invoked_subcommand is None:
+        typer.echo(f"Welcome to Privatrix V1! [v{__version__}]")
 
 
 @app.command()
