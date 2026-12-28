@@ -2,20 +2,24 @@
 
 import typer
 
-app = typer.Typer(help="Privatrix V1 - Personal data discovery and removal assistant.")
+from . import __version__
+
+app = typer.Typer(
+    name="privatrix",
+    help="Privatrix V1 - Personal data discovery and removal assistant.",
+    add_completion=False,
+)
 
 
 @app.callback()
 def main():
     """Welcome message for the application."""
-    print("Welcome to Privatrix V1!")
+    typer.echo(f"Welcome to Privatrix V1! [v{__version__}]")
 
 
 @app.command()
 def version():
     """Display the current version."""
-    from . import __version__
-
     typer.echo(f"Version: {__version__}")
 
 
@@ -27,3 +31,5 @@ def help_command():
     typer.echo("Available commands:")
     typer.echo("  version  Show the current version")
     typer.echo("  help     Show this help message")
+    typer.echo("")
+    typer.echo("Use 'privatrix <command> --help' for more information on a specific command.")

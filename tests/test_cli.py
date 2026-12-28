@@ -11,9 +11,10 @@ def test_help_output():
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 0
+    assert result.returncode == 0, f"Exit code was {result.returncode}, stderr: {result.stderr}"
     assert "Privatrix" in result.stdout
     assert "version" in result.stdout.lower()
+    assert "help" in result.stdout.lower()
 
 
 def test_version_output():
@@ -23,5 +24,5 @@ def test_version_output():
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 0
+    assert result.returncode == 0, f"Exit code was {result.returncode}, stderr: {result.stderr}"
     assert "0.1.0" in result.stdout
