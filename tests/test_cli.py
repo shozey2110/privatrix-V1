@@ -1,8 +1,5 @@
 """Tests for the Privatrix CLI."""
 
-import subprocess
-import sys
-
 from typer.testing import CliRunner
 
 from privatrix.cli import app
